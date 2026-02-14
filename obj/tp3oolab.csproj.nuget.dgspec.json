@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\abede\\source\\repos\\tp3oolab\\tp3oolab.csproj": {}
+    "C:\\Users\\SBS\\Desktop\\Dotnet\\tp3oolab.csproj": {}
   },
   "projects": {
-    "C:\\Users\\abede\\source\\repos\\tp3oolab\\tp3oolab.csproj": {
+    "C:\\Users\\SBS\\Desktop\\Dotnet\\tp3oolab.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\abede\\source\\repos\\tp3oolab\\tp3oolab.csproj",
+        "projectUniqueName": "C:\\Users\\SBS\\Desktop\\Dotnet\\tp3oolab.csproj",
         "projectName": "tp3oolab",
-        "projectPath": "C:\\Users\\abede\\source\\repos\\tp3oolab\\tp3oolab.csproj",
-        "packagesPath": "C:\\Users\\abede\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\abede\\source\\repos\\tp3oolab\\obj\\",
+        "projectPath": "C:\\Users\\SBS\\Desktop\\Dotnet\\tp3oolab.csproj",
+        "packagesPath": "C:\\Users\\SBS\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\SBS\\Desktop\\Dotnet\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\abede\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\SBS\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -81,6 +81,24 @@
           ],
           "assetTargetFallback": true,
           "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "Microsoft.AspNetCore.App.Ref",
+              "version": "[8.0.24, 8.0.24]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Host.win-x64",
+              "version": "[8.0.24, 8.0.24]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Ref",
+              "version": "[8.0.24, 8.0.24]"
+            },
+            {
+              "name": "Microsoft.WindowsDesktop.App.Ref",
+              "version": "[8.0.24, 8.0.24]"
+            }
+          ],
           "frameworkReferences": {
             "Microsoft.AspNetCore.App": {
               "privateAssets": "none"
@@ -89,7 +107,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.102/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.103/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

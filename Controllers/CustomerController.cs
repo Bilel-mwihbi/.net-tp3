@@ -27,24 +27,51 @@ namespace tp3oolab.Controllers
             return View();
         }
 
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public IActionResult Create([Bind("CustomerId, Name, MembershiptypeID")] Customer customer)
-        {
+		[HttpPost]
+		[ValidateAntiForgeryToken]
+		public IActionResult Create([Bind("CustomerId,Name,MembershiptypeID")] Customer customer)
+		{
+			// Vérifier si MembershiptypeID est null
+			if (customer.MembershiptypeID == null)
+			{
+				ModelState.AddModelError("MembershiptypeID", "Le type d'adhésion est obligatoire.");
+			}
 
-            if (ModelState.IsValid)
-            {
-                customer.CustomerId = Guid.NewGuid();
-                _context.Customers.Add(customer);
-                _context.SaveChanges();
-                return RedirectToAction(nameof(Index));
-            }
 
-            // If validation fails, we just return the customer object back to the form
-            return View(customer);
-        }
+			if (ModelState.IsValid)
+			{
+				// Vérifier si le type d'adhésion existe
+				customer.MembershipType = _context.MembershipTypes
+											.FirstOrDefault(m => m.Id == customer.MembershiptypeID);
 
-        public IActionResult Details(Guid? id) 
+				if (customer.MembershipType == null)
+				{
+					ModelState.AddModelError("MembershipType", "Le type d'adhésion sélectionné est invalide.");
+				}
+
+				if (ModelState.IsValid)
+				{
+					customer.CustomerId = Guid.NewGuid(); // Générer un nouvel ID
+					_context.Customers.Add(customer);
+					_context.SaveChanges();
+					return RedirectToAction(nameof(Index));
+				}
+			}
+
+			// Stocker les erreurs dans ViewBag
+			ViewBag.Errors = ModelState.Values
+				.SelectMany(v => v.Errors)
+				.Select(e => e.ErrorMessage)
+				.ToList();
+
+			// Recharger la liste des types d'adhésion pour éviter une erreur dans la vue
+			var members = _context.MembershipTypes.ToList();
+			ViewBag.member = new SelectList(members, "Id", "Name", customer.MembershiptypeID);
+
+			return View(customer);
+		}
+
+		public IActionResult Details(Guid? id) 
         {
             if (id == null) return NotFound();
 

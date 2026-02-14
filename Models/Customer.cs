@@ -9,7 +9,7 @@ namespace tp3oolab.Models
         public Guid CustomerId { get; set; }
 
         [Required(ErrorMessage = "Le nom du client est obligatoire")]
-        [StringLength(1001, ErrorMessage = "Le nom ne doit pas dépasser 100 caractères")]
+        [StringLength(100, ErrorMessage = "Le nom ne doit pas dépasser 100 caractères")]
         public string Name { get; set; }
 
         // Relation Many-to-One avec MembershipType
